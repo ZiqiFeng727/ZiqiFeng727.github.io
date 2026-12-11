@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure viewer</title>
+<meta name="claude:search" content="Interactive 3D viewer page for one PDB structure from a structural biologist's portfolio. Shows the model in a Mol* viewer beside its title, method, resolution, release date, molecules, paper and database links, with neighbouring structures from the same project. Molecular structure viewer, PDB entry page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/molstar@4.10.0/build/viewer/molstar.css">
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column}
+.sv{flex:1;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);min-height:0}
+.meta{padding:28px max(3vw,16px) 40px;overflow-y:auto;border-right:1px solid var(--rule)}
+.meta .pid{font-family:var(--serif);font-size:clamp(56px,6vw,84px);line-height:1;letter-spacing:-.02em}
+.meta h1{font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:0;line-height:1.35;margin:12px 0 22px}
+.kv{border-top:1.5px solid var(--ink);margin-bottom:24px}
+.kv div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.meta h2{font-size:22px;margin:26px 0 8px}
+.meta ul{margin:0;padding-left:18px;font-size:15px}
+.meta .paper{font-size:15px}
+.dl{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600;font-size:15px;margin-top:14px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;font-weight:600;font-size:15px}
+.sibs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.sibs a{display:block;text-decoration:none;font-size:12px;text-align:center}
+.sibs .sibimg{display:block;aspect-ratio:1;background:var(--plate);border:1.5px solid var(--ink);overflow:hidden;margin-bottom:4px}
+.sibs .sibimg img{width:100%;height:100%;object-fit:contain}
+.sibs a[aria-current=true]{color:var(--acc);font-weight:600}
+.sibs a[aria-current=true] .sibimg{border-color:var(--acc)}
+.stage{position:relative;min-height:0;background:var(--bg)}
+#app{position:absolute;inset:0}
+.wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-size:15px;color:var(--muted);pointer-events:none}
+.wait b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ink);margin-bottom:6px}
+@media(max-width:860px){
+html,body{height:auto}
+.sv{grid-template-columns:minmax(0,1fr)}
+.stage{order:-1;height:70svh}
+.meta{border-right:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="me" href="index.html">Ziqi Feng</a>
+  <nav aria-label="Sections"><a href="research.html">Research</a><a href="structures.html">All structures</a><a href="publications.html">Publications</a><a href="cv.html">CV</a></nav>
+</header>
+<main class="sv">
+  <aside class="meta" id="meta"></aside>
+  <section class="stage" aria-label="3D viewer">
+    <div id="app"></div>
+    <div class="wait" id="wait"><div><b>Loading model</b><span id="waitMsg">Fetching coordinates from RCSB PDB</span></div></div>
+  </section>
+</main>
+
+<script src="structures-data.js"></script>
+<script src="site-data.js"></script>
+<script>
+{
+const params = new URLSearchParams(location.search);
+const id = (params.get("id") || STRUCTURES[0].id).toUpperCase();
+const s = STRUCTURES.find(x => x.id === id);
+const meta = document.getElementById("meta");
+if (!s) {
+  meta.innerHTML = `<div class="pid">${esc(id)}</div><h1>This entry is not in the list on this site.</h1><p><a href="https://www.rcsb.org/structure/${esc(id)}">Open it on RCSB PDB</a> or go back to <a href="structures.html">all structures</a>.</p>`;
+} else {
+  document.title = `${s.id} · Ziqi Feng`;
+  const pub = PUBS.find(p => p.key === s.paper);
+  const sibs = STRUCTURES.filter(x => x.paper === s.paper);
+  const i = sibs.indexOf(s);
+  const prev = sibs[(i - 1 + sibs.length) % sibs.length], next = sibs[(i + 1) % sibs.length];
+  const isMap = s.kind === "map", isHold = s.status === "unreleased";
+  const dateRow = isHold
+    ? `<div><dt>Status</dt><dd><span class="badge hold">Deposited, on hold</span></dd></div>`
+    : `<div><dt>Released</dt><dd>${fmtDate(s.released)}</dd></div>`;
+  meta.innerHTML = `
+    <div class="pid">${esc(s.id)}</div>
+    <h1>${esc(s.title)}</h1>
+    <dl class="kv">
+      <div><dt>Type</dt><dd>${isMap ? "EMDB density map" : "Atomic model"}</dd></div>
+      <div><dt>Method</dt><dd>${s.method === "Cryo-EM" ? "Electron microscopy" : "X-ray diffraction"}</dd></div>
+      <div><dt>Resolution</dt><dd>${s.res.toFixed(2)} Å</dd></div>
+      ${dateRow}
+      ${s.emdb && !isMap ? `<div><dt>EM map</dt><dd><a href="https://www.ebi.ac.uk/emdb/${esc(s.emdb)}">${esc(s.emdb)}</a></dd></div>` : ""}
+      <div><dt>Project</dt><dd><a href="structures.html#p-${esc(s.paper)}">${esc(PROJECTS[s.paper] || "")}</a></dd></div>
+    </dl>
+    ${s.entities.length ? `<h2>Molecules</h2><ul>${s.entities.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+    ${pub ? `<h2>Paper</h2><p class="paper">${fmtAuthors(pub.authors)} <a href="https://doi.org/${esc(pub.doi)}">${esc(pub.title)}</a>. <i>${esc(pub.journal)}</i> ${esc(pub.cite)}.</p>` : ""}
+    <div class="dl">
+      ${isMap
+        ? `<a href="https://www.ebi.ac.uk/emdb/${esc(s.id)}">EMDB entry</a><a href="https://www.ebi.ac.uk/emdb/${esc(s.id)}?tab=interactive">EMDB 3D view</a>`
+        : `<a href="https://www.rcsb.org/structure/${esc(s.id)}">RCSB PDB</a><a href="https://www.ebi.ac.uk/pdbe/entry/pdb/${esc(s.id.toLowerCase())}">PDBe</a>${isHold ? "" : `<a href="https://files.rcsb.org/download/${esc(s.id)}.cif">Download mmCIF</a>`}`}
+    </div>
+    ${sibs.length > 1 ? `
+    <div class="nav2"><a href="structure.html?id=${esc(prev.id)}">← ${esc(prev.id)}</a><span class="muted">${i + 1} of ${sibs.length}</span><a href="structure.html?id=${esc(next.id)}">${esc(next.id)} →</a></div>
+    <div class="sibs">${sibs.map(x => `<a href="structure.html?id=${esc(x.id)}" aria-current="${x === s}"><span class="sibimg"><img src="${coverURL(x.id, x.status)}" alt="" loading="lazy"></span>${esc(x.id)}</a>`).join("")}</div>` : ""}`;
+}
+
+/* 3D viewer */
+const wait = document.getElementById("wait"), waitMsg = document.getElementById("waitMsg");
+const isMap = s && s.kind === "map", isHold = s && s.status === "unreleased";
+
+if (s && isHold) {
+  // no public coordinates yet
+  wait.style.pointerEvents = "auto";
+  wait.innerHTML = `<div><b>Coordinates on hold</b>This structure is deposited in the PDB and will be released with the paper. Its resolution and details are listed here; the 3D model will appear once the entry is public. <br><br><a href="https://www.rcsb.org/structure/${esc(id)}">View the hold status on RCSB PDB →</a></div>`;
+} else if (s) {
+  const fail = () => {
+    wait.style.pointerEvents = "auto";
+    const link = isMap ? `https://www.ebi.ac.uk/emdb/${esc(id)}` : `https://www.rcsb.org/3d-view/${esc(id)}`;
+    wait.innerHTML = `<div><b>The 3D viewer could not load</b>Check your connection, or <a href="${link}">open ${esc(id)} in the ${isMap ? "EMDB" : "RCSB"} viewer</a>.</div>`;
+  };
+  const sc = document.createElement("script");
+  sc.src = "https://cdn.jsdelivr.net/npm/molstar@4.10.0/build/viewer/molstar.js";
+  sc.onerror = fail;
+  sc.onload = async () => {
+    try {
+      waitMsg.textContent = isMap ? `Fetching ${id} density map from EMDB` : `Fetching ${id} from RCSB PDB`;
+      const wide = innerWidth > 1100;
+      const viewer = await molstar.Viewer.create("app", {
+        layoutIsExpanded: false, layoutShowControls: wide, collapseLeftPanel: true,
+        layoutShowSequence: wide && !isMap, layoutShowLog: false, layoutShowLeftPanel: wide,
+        layoutShowRemoteState: false, viewportShowExpand: true, viewportShowSelectionMode: false,
+        viewportShowAnimation: false, pdbProvider: "rcsb", emdbProvider: "rcsb"
+      });
+      const bg = getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0, 3).map(Number);
+      viewer.plugin.canvas3d?.setProps({ renderer: { backgroundColor: (bg[0] << 16) | (bg[1] << 8) | bg[2] } });
+      if (isMap) await viewer.loadEmdb(id, { detail: 3 });
+      else await viewer.loadPdb(id);
+      wait.style.display = "none";
+    } catch (e) { console.error(e); fail(); }
+  };
+  document.body.appendChild(sc);
+}
+}
+</script>
+</body>
+</html>

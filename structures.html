@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structures · Ziqi Feng</title>
+<meta name="description" content="Cryo-EM and crystal structures deposited by Ziqi Feng in the PDB and EMDB, grouped by project, with a resolution distribution and an interactive 3D viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="me" href="index.html">Ziqi Feng</a>
+  <nav aria-label="Pages">
+    <a href="index.html#about">About</a><a href="research.html">Research</a><a href="structures.html" aria-current="page">Structures</a><a href="publications.html">Publications</a><a href="cv.html">CV</a>
+  </nav>
+</header>
+
+<main class="band page" id="structures">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h1>Structures</h1>
+        <p id="structIntro">Entries I have deposited in the Protein Data Bank and EMDB, grouped by project. Models are rendered as cartoons; density maps are shown as grey surfaces. Select any structure to explore it in 3D.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by method">
+        <button type="button" data-m="all" aria-pressed="true">All</button>
+        <button type="button" data-m="Cryo-EM" aria-pressed="false">Cryo-EM</button>
+        <button type="button" data-m="X-ray" aria-pressed="false">X-ray</button>
+      </div>
+    </div>
+
+    <figure class="resfig" aria-label="Resolution distribution by method">
+      <figcaption>Resolution distribution <span id="resCap" class="muted"></span></figcaption>
+      <div class="fig" id="resChart"></div>
+    </figure>
+
+    <div id="projects"></div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="fmail" href="mailto:zfeng@scripps.edu">zfeng@scripps.edu</a>
+    <span class="fsep"></span>
+    <span>Scripps Research, La Jolla, California</span>
+    <span class="grow"></span>
+    <span>Coordinates and maps from the <a href="https://www.rcsb.org">RCSB PDB</a> and <a href="https://www.ebi.ac.uk/emdb/">EMDB</a></span>
+  </div>
+</footer>
+
+<script src="structures-data.js"></script>
+<script src="site-data.js"></script>
+<script src="illustrations.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

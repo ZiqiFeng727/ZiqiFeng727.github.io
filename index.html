@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ziqi Feng</title>
+<meta name="claude:search" content="Personal academic website of a structural biologist at Scripps Research. Opens on a cryo-EM micrograph made of the author's released PDB structures; separate pages browse structures grouped by paper with an interactive 3D viewer and a resolution chart, publications with journal covers, and a CV. Grey ice tones with a vermilion accent and macaron-coloured cartoon renders.">
+<meta name="description" content="Ziqi Feng, structural biologist at Scripps Research: cryo-EM and crystal structures of antibodies and coronavirus spike proteins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="me" href="index.html">Ziqi Feng</a>
+  <nav aria-label="Pages">
+    <a href="#about">About</a><a href="research.html">Research</a><a href="structures.html">Structures</a><a href="publications.html">Publications</a><a href="cv.html">CV</a>
+  </nav>
+</header>
+
+<section class="mg" aria-label="Introduction">
+  <div class="field" id="field" aria-label="Released structures as particles on a cryo-EM grid"></div>
+  <div class="mg-text">
+    <h1>Ziqi Feng</h1>
+    <p>Structural biologist at Scripps Research. I use cryo-EM and X-ray crystallography to see how antibodies recognize and neutralize viruses.</p>
+    <a class="count" id="count" href="structures.html">Browse my structures</a>
+  </div>
+  <div class="mg-note" id="mgNote"><span class="scalebar"></span>Every particle in this field is one of my deposited structures. Click one to open it in 3D.</div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="about">
+      <figure class="portrait">
+        <img src="portrait.jpg" alt="Ziqi Feng" width="800" height="1000">
+        <figcaption id="profileLinks"></figcaption>
+      </figure>
+      <div class="lede">
+        <p>I am a PhD student in Biological and Biomedical Sciences at Scripps Research, co-advised by Ian A. Wilson and Andrew B. Ward.</p>
+        <p>I use cryo-EM and X-ray crystallography to resolve how antibodies engage viral surface proteins — defining the structural basis of neutralization, and following how viruses and the antibodies against them evolve in response to one another.</p>
+        <p>The work spans SARS-CoV-2 and other human coronaviruses as well as alphaviruses, and feeds back into structure-guided vaccine design and antibody therapeutics.</p>
+        <p class="sub">Before Scripps, I studied biological sciences at Peking University, where I worked on gene-editing tools in Wensheng Wei's lab.</p>
+      </div>
+      <div class="aside">
+        <div class="facts" id="facts"></div>
+        <a class="btn sm" href="CV-Ziqi_Feng.pdf">Download CV (PDF)</a>
+      </div>
+    </div>
+
+    <h2 class="rh"><a href="research.html">Research</a></h2>
+    <div class="themes" id="themes"></div>
+  </div>
+</section>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <a class="fmail" href="mailto:zfeng@scripps.edu">zfeng@scripps.edu</a>
+    <span class="fsep"></span>
+    <span>Scripps Research, La Jolla, California</span>
+    <span class="grow"></span>
+    <span>Coordinates and maps from the <a href="https://www.rcsb.org">RCSB PDB</a> and <a href="https://www.ebi.ac.uk/emdb/">EMDB</a></span>
+  </div>
+</footer>
+
+<script src="structures-data.js"></script>
+<script src="site-data.js"></script>
+<script src="illustrations.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
