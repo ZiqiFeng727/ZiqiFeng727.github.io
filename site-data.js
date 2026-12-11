@@ -156,7 +156,7 @@ const THEME_PAGES = [
   {
     id: "maturation", art: "maturation", h: "Antibody evolution",
     sum: "Antibodies can be made stronger and broader. High-resolution structures show why a given mutation worked — at the interface, or from behind it.",
-    keys: ["jem", "cr3022", "hb148"], dois: ["10.1016/j.celrep.2023.113194", "10.1371/journal.ppat.1014613", "10.1016/j.celrep.2025.115948"],
+    keys: ["jem", "cr3022", "hb148"], dois: [],
     intro: "How antibodies improve has been a central question in immunology for decades. The goal is to make them better in two ways at once. Stronger means more potent neutralization. Broader means effective against more variants.",
     body: [
       "Antibodies can be engineered toward that goal by several methods, including mouse immunoglobulin knock-in models, yeast display, and computational design. These methods tell you which antibodies came out better. They do not tell you why. That is where structure comes in.",
@@ -167,7 +167,7 @@ const THEME_PAGES = [
   {
     id: "breadth", art: "breadth", h: "Beyond SARS-CoV-2",
     sum: "The conserved S2 stem helix, the overlooked seasonal coronaviruses HKU1 and OC43, and a new start on the alphaviruses.",
-    keys: ["hku1", "nhp", "panbeta"], dois: ["10.1126/sciimmunol.aee7011"],
+    keys: ["hku1", "nhp", "panbeta"], dois: [],
     intro: "Coronaviruses are a large family. Their glycoproteins share enough architecture that what we learn from one virus can be carried to the others.",
     body: [
       "We apply the same structural approach across that family and beyond it, solving complexes between viral glycoproteins and the antibodies that neutralize them. One focus is the stem helix of S2. It is one of the few sites conserved across the whole betacoronavirus genus, which makes it a natural target for a pan-betacoronavirus vaccine.",

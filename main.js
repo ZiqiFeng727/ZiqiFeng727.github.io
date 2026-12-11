@@ -156,7 +156,7 @@ if (resHost) {
   function drawRes() {
     const W = resHost.clientWidth, H = resHost.clientHeight;
     if (!W || !H) return;
-    const mL = 34, mR = 12, mT = 14, mB = 44;
+    const mL = 34, mR = 12, mT = 36, mB = 44;   // mT holds the legend band
     // stacked counts per bin (X-ray bottom, Cryo-EM on top) -> continuous histogram
     const counts = BINS.map(([lo, hi]) => SERIES.map(s =>
       withRes.filter(d => d.method === s.key && d.res >= lo && d.res < hi).length));
@@ -190,10 +190,10 @@ if (resHost) {
     // final right edge label 4.0 and the >4 marker is the last bin's own area
     g += `<text x="${(mL + iw).toFixed(1)}" y="${H - mB + 18}" text-anchor="middle" font-size="11" fill="${mut}">&gt;4</text>`;
     g += `<text x="${(mL + iw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="12" fill="${mut}">resolution (Å)</text>`;
-    let lx = mL + 4;
+    let lx = mL;
     SERIES.forEach(s => {
-      g += `<rect x="${lx}" y="${mT - 3}" width="12" height="12" fill="${s.col}" stroke="${ink}" stroke-width="1.1"/><text x="${lx + 17}" y="${mT + 7}" font-size="12" fill="${ink}">${s.key}</text>`;
-      lx += 90;
+      g += `<rect x="${lx}" y="4" width="11" height="11" fill="${s.col}" stroke="${ink}" stroke-width="1.1"/><text x="${lx + 15}" y="13.5" font-size="12" fill="${ink}">${s.key}</text>`;
+      lx += 15 + s.key.length * 7 + 20;
     });
     g += `</svg>`;
     resHost.innerHTML = g;
