@@ -9,72 +9,83 @@ const PROFILE = {
   orcid: "0000-0001-5046-9788",
   scholar: "https://scholar.google.com/citations?user=Te6MzmAAAAAJ&hl=en",
   /* paste your LinkedIn profile URL between the quotes; the link appears automatically */
-  linkedin: "https://www.linkedin.com/in/ziqi-f-797662271/"
+  linkedin: "https://www.linkedin.com/in/ziqifeng727/"
 };
 
-/* Publications. "key" links a paper to its PDB entries in structures-data.js. */
+/* Publications. "key" links a paper to its PDB entries in structures-data.js.
+   "date" is the publication date (Crossref; for preprints, the posting date; month-only
+   records use the first of the month). The Structures page orders projects by it. */
 const PUBS = [
+  { key: "n370", group: "first", year: 2026,
+    authors: "**Feng Z**, Baboo S, Messmer T, Fernandez-Quintero ML, Zhang D, Loeffler JR, Diedrich JK, Parlikar N, Johnson MC, Wu NC, Briney B, Yates JR, Burton DR, Bangaru S, Yuan M, Wilson IA, Ward AB.",
+    title: "Structural and functional insights into a common sarbecovirus N-glycan introduced into the SARS-CoV-2 spike through a deletion",
+    journal: "bioRxiv", cite: "2026", doi: "10.64898/2026.12.11.773438", date: "2026-12-14" },
   { key: "nj", group: "first", year: 2026,
     authors: "**Feng Z**#, Teo QW#, Ibrahim BA, Liu W, Zhang D, Lv H, Mao KJ, Tong M, Shao EK, Gregory DA, Wilson IA, Johnson MC, Yuan M, Wu NC.",
     title: "A highly divergent cryptic SARS-CoV-2 lineage exhibits strong receptor binding and altered antigenicity",
-    journal: "Nat Commun", cite: "2026", doi: "10.1038/s41467-026-79917-4" },
+    journal: "Nat Commun", cite: "2026", doi: "10.1038/s41467-026-79917-4", date: "2026-12-07" },
   { key: "hku1", group: "first", year: 2025,
-    authors: "**Feng Z**#, Kose N#, Moreira FR, Kimpel ALM, Copps J, Suryadevara N, Jackson DJ, Gern JE, Wilson IA, Li S, de Vries RP, Baric RS, Bangaru S, Crowe JE, Ward AB.",
+    authors: "**Feng Z**#, Kose N#, Moreira FR, Kimpel ALM, Copps J, Suryadevara N, Jackson DJ, Gern JE, Wilson IA, Li S, de Vries RP, Baric RS, Bangaru S#, Crowe JE, Ward AB.",
     title: "Human coronavirus HKU1 neutralization by glycan receptor mimicry",
-    journal: "Nat Commun", cite: "Accepted. Preprint: bioRxiv 2025", doi: "10.1101/2025.11.05.686863" },
+    journal: "Nat Commun", cite: "Accepted. Preprint: bioRxiv 2025", doi: "10.1101/2025.11.05.686863", date: "2025-11-07" },
   { key: "kp311", group: "first", year: 2025,
     authors: "**Feng Z**, Huang J, Baboo S, Diedrich JK, Bangaru S, Paulson JC, Yates JR, Yuan M, Wilson IA, Ward AB.",
     title: "Structural and functional insights into the evolution of SARS-CoV-2 KP.3.1.1 spike protein",
-    journal: "Cell Rep", cite: "2025;44(7):115941", doi: "10.1016/j.celrep.2025.115941" },
+    journal: "Cell Rep", cite: "2025;44(7):115941", doi: "10.1016/j.celrep.2025.115941", date: "2025-07-01" },
   { key: "cr3022", group: "first", year: 2026,
     authors: "Fu Y#, **Feng Z**#, Erickson SA#, Halfmann PJ, Li L, Chervin JC, Troxell CA, Sun J, Yasuhara A, Changrob S, Huang M, Zheng NY, Yuan M, Kawaoka Y, Wilson IA, Wilson PC.",
     title: "In vivo evolution of antibody CR3022 expands cross-neutralization of SARS-CoV-2 variants and informs pan-sarbecovirus immunity",
-    journal: "Cell Rep", cite: "2026;45(4):117137", doi: "10.1016/j.celrep.2026.117137" },
+    journal: "Cell Rep", cite: "2026;45(4):117137", doi: "10.1016/j.celrep.2026.117137", date: "2026-04-01" },
   { key: "hb148", group: "first", year: 2026,
     authors: "Lv H#, **Feng Z**#, Teo QW#, Chen C, Gopal AB, Choi D, Tan TJC, Tang YS, Siu L, Nourmohammad A, Bruzzone R, Wilson IA, Yuan M, Wu NC, Mok CKP.",
     title: "Somatic evolution of a germline antibody expands its breadth to neutralize early SARS-CoV-2 Omicron variants",
-    journal: "Adv Sci (Weinh)", cite: "2026:e76522", doi: "10.1002/advs.76522" },
+    journal: "Adv Sci (Weinh)", cite: "2026:e76522", doi: "10.1002/advs.76522", date: "2026-07-13" },
   { key: "nhp", group: "first", year: 2026,
-    authors: "Dueker K#, Capozzola T#, **Feng Z**#, Lin RN, Hurtado J, Bangaru S, Yuan M, Beutler N, Garcia E, He WT, Callaghan S, Avillion G, Vo L, Li X, Torres JL, Musharrafieh R, Song G, Mishra N, Sharma P, Yong P, Anzanello F, Kaczmarek Michaels K, Ben-Akiva E, Silva M, Melo M, Makhdoomi M, Westfall-Gomez E, Rinaldi W, Ferguson M, Safonova Y, Crotty S, Irvine DJ, Rogers T, Ward AB, Briney B, Wilson IA, Burton DR, Andrabi R.",
+    authors: "Dueker K#, Capozzola T#, **Feng Z**#, Lin RN#, Hurtado J, Bangaru S, Yuan M, Beutler N, Garcia E, He WT, Callaghan S, Avillion G, Vo L, Li X, Torres JL, Musharrafieh R, Song G, Mishra N, Sharma P, Yong P, Anzanello F, Kaczmarek Michaels K, Ben-Akiva E, Silva M, Melo M, Makhdoomi M, Westfall-Gomez E, Rinaldi W, Ferguson M, Safonova Y, Crotty S, Irvine DJ, Rogers T, Ward AB, Briney B, Wilson IA, Burton DR, Andrabi R.",
     title: "Heterologous betacoronavirus spike immunization in non-human primates elicits antibodies that neutralize both sarbeco- and merbecoviruses",
-    journal: "Cell Rep", cite: "2026;45(6):117439", doi: "10.1016/j.celrep.2026.117439" },
+    journal: "Cell Rep", cite: "2026;45(6):117439", doi: "10.1016/j.celrep.2026.117439", date: "2026-06-01" },
   { key: "panbeta", group: "first", year: 2026,
     authors: "Zhou P#, **Feng Z**#, He WT#, Zhu Y, Yuan M, Li X, Zhang Y, Vo L, Capozzola T, Callaghan S, Mishra N, Avillion G, Dueker K, Liang B, Roy Chowdhury R, Nedellec R, Lee WH, Allen JD, Walsh A, Melo M, McAnarney ET, Kumar NA, Rinaldi W, Ferguson M, Crispin MM, Ward AB, Irvine DJ, Alameh MG, Weissman D, Baric RS, Gralinski LE, Wilson IA, Burton DR, Andrabi R.",
     title: "Protective pan-betacoronavirus neutralizing antibodies by vaccination",
-    journal: "bioRxiv", cite: "2026", doi: "10.64898/2026.08.06.743418" },
+    journal: "bioRxiv", cite: "2026", doi: "10.64898/2026.08.06.743418", date: "2026-08-07" },
   { key: "jem", group: "first", year: 2025,
     authors: "Nair U#, **Feng Z**#, Akauliya M#, Esposito AG, Crain CR, Lamperti ED, Prum T, Warner JE, Madungwe L, Dale GA, Boucau J, Gaiha GD, Yuan M, Wilson IA, Batista FD.",
     title: "In vivo antibody diversification targeting a conserved coronavirus epitope",
-    journal: "J Exp Med", cite: "2025;222(10):e20241563", doi: "10.1084/jem.20241563" },
+    journal: "J Exp Med", cite: "2025;222(10):e20241563", doi: "10.1084/jem.20241563", date: "2025-07-17" },
+  { group: "co", year: 2026,
+    authors: "Joshi S#, Hoh R#, Fernandez-Quintero ML, Haraguchi E, Stanford A, **Feng Z**, Gibson G, Loeffler J, van Tienen P, Folkerts J, Lee JY, Lavi LC, Tsai M, Tam SY, Sindher S, Nadeau K, Chinthrajah S, Galli S, Ward AB, Bangaru S#, Boyd SD.",
+    title: "Peanut-specific IgE epitopes and cooperativity drive mast cell degranulation potency",
+    journal: "bioRxiv", cite: "2026", doi: "10.64898/2026.11.30.770275", date: "2026-12-01" },
   { group: "co", year: 2026,
     authors: "Zhang D, Fantin RF, Zhu X, **Feng Z**, Park SC, Laghlali G, Clark JJ, Nobrega GM, Kottkamp AC, Samanovic MI, Mulligan MJ, Lim JK, Schotsaert M, Yuan M, Coelho CH, Wilson IA.",
     title: "Antibodies to distinct epitopes on MPXV enveloped virion provide additive and complete protection",
-    journal: "Sci Immunol", cite: "2026;11(124):eaee7011", doi: "10.1126/sciimmunol.aee7011" },
+    journal: "Sci Immunol", cite: "2026;11(124):eaee7011", doi: "10.1126/sciimmunol.aee7011", date: "2026-10-30" },
   { group: "co", year: 2026,
     authors: "Yuan M, West BR, Foreman WB, Powers C, **Feng Z**, Taylor AL, Yu X, Wang G, Walker L, Starr TN, Allen R, Wilson IA.",
     title: "Structural and functional analysis of VYD222: a broadly neutralizing antibody against SARS-CoV-2 variants",
-    journal: "PLoS Pathog", cite: "2026;22(11):e1014613", doi: "10.1371/journal.ppat.1014613" },
+    journal: "PLoS Pathog", cite: "2026;22(11):e1014613", doi: "10.1371/journal.ppat.1014613", date: "2026-11-20" },
   { group: "co", year: 2025,
-    authors: "Song G, Yuan M, Liu H, Capozzola T, Lin RN, Torres JL, He WT, Musharrafieh R, Dueker K, Zhou P, Callaghan S, Mishra N, Yong P, Anzanello F, Avillion G, Vo AL, Li X, Zhang Y, Makhdoomi M, **Feng Z**, Zhu X, Peng L, Nemazee D, Safonova Y, Briney B, Ward AB, Burton DR, Wilson IA, Andrabi R.",
+    authors: "Song G#, Yuan M#, Liu H#, Capozzola T#, Lin RN, Torres JL, He WT, Musharrafieh R, Dueker K, Zhou P, Callaghan S, Mishra N, Yong P, Anzanello F, Avillion G, Vo AL, Li X, Zhang Y, Makhdoomi M, **Feng Z**, Zhu X, Peng L, Nemazee D, Safonova Y, Briney B, Ward AB, Burton DR, Wilson IA, Andrabi R.",
     title: "Broadly neutralizing antibodies targeting a conserved silent face of spike RBD resist extreme SARS-CoV-2 antigenic drift",
-    journal: "Cell Rep", cite: "2025;44(7):115948", doi: "10.1016/j.celrep.2025.115948" },
+    journal: "Cell Rep", cite: "2025;44(7):115948", doi: "10.1016/j.celrep.2025.115948", date: "2025-07-01" },
   { group: "co", year: 2024,
-    authors: "Yuan M, Peng L, Huang D, Gavin A, Luan F, Tran J, **Feng Z**, Zhu X, Matteson J, Wilson IA, Nemazee D.",
+    authors: "Yuan M#, Peng L#, Huang D#, Gavin A, Luan F, Tran J, **Feng Z**, Zhu X, Matteson J, Wilson IA, Nemazee D.",
     title: "Structural and mechanistic insights into disease-associated endolysosomal exonucleases PLD3 and PLD4",
-    journal: "Structure", cite: "2024;32(6):766-779.e7", doi: "10.1016/j.str.2024.02.019" },
+    journal: "Structure", cite: "2024;32(6):766-779.e7", doi: "10.1016/j.str.2024.02.019", date: "2024-06-01" },
   { group: "co", year: 2023,
     authors: "Yuan M, **Feng Z**, Lv H, So N, Shen IR, Tan TJC, Teo QW, Ouyang WO, Talmage L, Wilson IA, Wu NC.",
     title: "Widespread impact of immunoglobulin V-gene allelic polymorphisms on antibody reactivity",
-    journal: "Cell Rep", cite: "2023;42(10):113194", doi: "10.1016/j.celrep.2023.113194" },
+    journal: "Cell Rep", cite: "2023;42(10):113194", doi: "10.1016/j.celrep.2023.113194", date: "2023-10-01" },
   { group: "co", year: 2022,
-    authors: "Yi Z, Qu L, Tang H, Liu Z, Liu Y, Tian F, Wang C, Zhang X, **Feng Z**, Yu Y, Yuan P, Yi Z, Zhao Y, Wei W.",
+    authors: "Yi Z#, Qu L#, Tang H#, Liu Z, Liu Y, Tian F, Wang C, Zhang X, **Feng Z**, Yu Y, Yuan P, Yi Z, Zhao Y, Wei W.",
     title: "Engineered circular ADAR-recruiting RNAs increase the efficiency and fidelity of RNA editing in vitro and in vivo",
-    journal: "Nat Biotechnol", cite: "2022;40(6):946-955", doi: "10.1038/s41587-021-01180-3" }
+    journal: "Nat Biotechnol", cite: "2022;40(6):946-955", doi: "10.1038/s41587-021-01180-3", date: "2022-02-10" }
 ];
 
 /* Short names for each paper's group of structures. */
 const PROJECTS = {
   kp311:  "SARS-CoV-2 KP.3.1.1 and JN.1.11 spikes",
+  n370:   "The N370 glycan restored by an A372 deletion",
   jem:    "Diversified antibodies on a conserved RBD epitope",
   hku1:   "HKU1 spike and neutralizing antibodies",
   hb148:  "Germline antibody HB148 and variant HB148-M4",
@@ -87,19 +98,20 @@ const PROJECTS = {
 /* One-line blurb per project, shown in the Structures section. */
 const PROJECT_NOTE = {
   kp311:  "Full spikes, local refinements and ACE2 complexes mapping how KP.3.1.1 and JN.1.11 Omicron lineages reshape the receptor-binding domain.",
+  n370:   "Thirty-seven cryo-EM maps across SARS-CoV-2, RaTG13, pangolin-GD and WIV1 spikes, with and without hACE2 or antibody CV38-142, tracking what the re-introduced N370 glycan does \u2014 deposited and on hold for release.",
   jem:    "Ten crystal structures of a CR3022 engineered antibody panel bound to a conserved epitope on the receptor-binding domain.",
   hku1:   "Cryo-EM structures of the HKU1 spike bound by antibodies HKU1-2 and HKU1-11, showing neutralization by glycan receptor mimicry.",
   hb148:  "A germline antibody and its somatically matured variant HB148-M4 captured on wild-type and BA.1 receptor-binding domains.",
   cr3022: "Crystal structures of antibodies from in vivo CR3022 evolution, broadening cross-neutralization across sarbecoviruses.",
   nj:     "The receptor-binding domain of the cryptic NJ lineage with ACE2 and with antibody CC25.4.",
   nhp:    "A stem-helix peptide of the spike S2 fusion machinery bound by macaque antibody CHM-16.",
-  panbeta:"Vaccine-elicited stem-helix antibodies on SARS-CoV-2, MERS-CoV and OC43 peptides — deposited and on hold for release."
+  panbeta:"Vaccine-elicited stem-helix antibodies on SARS-CoV-2, MERS-CoV and OC43 peptides — deposited and on hold for release.",
 };
 
 /* Representative structure shown as each paper's thumbnail in Publications.
    Keys without an entry fall back to a typographic tile. */
 const PUB_THUMB = {
-  nj: "9Z1G", hku1: "9YYY", kp311: "9ELH", jem: "9CPT",
+  nj: "9Z1G", hku1: "9YYY", kp311: "9ELH", jem: "9CPT", n370: "_stem_placeholder",
   cr3022: "9PSN", hb148: "9ZBX", nhp: "8TMY", panbeta: "_stem_placeholder",
   "10.1126/sciimmunol.aee7011": "9Z4P",
   "10.1371/journal.ppat.1014613": "9PMU",
@@ -117,6 +129,8 @@ const JOURNAL_COVER = {
   /* hb148       */ "10.1002/advs.76522":           { f: "covers/journal/advsci-logo.png",      logo: true },
   /* nhp         */ "10.1016/j.celrep.2026.117439": { f: "covers/journal/cellrep-45-6.png" },
   /* panbeta     */ "10.64898/2026.08.06.743418":   { f: "covers/journal/biorxiv-logo.png",     logo: true },
+  /* peanut IgE  */ "10.64898/2026.11.30.770275":   { f: "covers/journal/biorxiv-logo.png",     logo: true },
+  /* N370 glycan */ "10.64898/2026.12.11.773438":   { f: "covers/journal/biorxiv-logo.png",     logo: true },
   /* jem         */ "10.1084/jem.20241563":         { f: "covers/journal/jem-222-10.webp" },
   /* MPXV        */ "10.1126/sciimmunol.aee7011":   { f: "covers/journal/sciimmunol-2026-10.webp" },
   /* VYD222      */ "10.1371/journal.ppat.1014613": { f: "covers/journal/plospath-logo.png",    logo: true },
@@ -145,7 +159,7 @@ const THEME_PAGES = [
   {
     id: "evolution", art: "evolution", h: "Viral evolution",
     sum: "Almost all of SARS-CoV-2's evolution happens on one protein. Structures show what each new set of spike mutations does to receptor binding, antibody escape and stability.",
-    keys: ["kp311", "nj"], dois: [],
+    keys: ["kp311", "nj", "n370"], dois: [],
     intro: "SARS-CoV-2 has not stopped evolving. Almost all of that evolution happens on one protein, the spike on the virus surface, which binds the receptor and lets the virus enter the cell.",
     body: [
       "Every new variant brings a new set of mutations there. We use structures to ask what those mutations actually do. Some change how tightly the spike engages the receptor. Some let the virus escape antibodies that people already carry. Some change how stable the spike itself is.",

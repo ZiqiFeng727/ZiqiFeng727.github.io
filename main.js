@@ -6,10 +6,15 @@ const S = STRUCTURES;
 const pubByKey = Object.fromEntries(PUBS.filter(p => p.key).map(p => [p.key, p]));
 const byProj = {};
 S.forEach(s => (byProj[s.paper] = byProj[s.paper] || []).push(s));
-const ORDER = ["kp311","hku1","jem","cr3022","hb148","nj","nhp","panbeta"].filter(k => byProj[k]);
+/* Projects on the Structures page: newest paper first, groups that are still
+   entirely on hold last. Driven by each paper's `date`, so a new project sorts
+   itself in; a project with no dated paper falls to the end of its half. */
+const allOnHold = k => byProj[k].every(s => s.status === "unreleased");
+const pubDate   = k => (pubByKey[k] && pubByKey[k].date) || "";
+const ORDER = Object.keys(byProj).sort((a, b) =>
+  (allOnHold(a) - allOnHold(b)) || pubDate(b).localeCompare(pubDate(a)));
 const nEM = S.filter(s => s.method === "Cryo-EM").length;
 const withRes = S.filter(s => typeof s.res === "number");
-const best = withRes.reduce((a, s) => s.res < a.res ? s : a);   // best over ALL deposited (incl. on-hold)
 const $ = id => document.getElementById(id);
 
 /* ---------------- hero micrograph (index) ---------------- */
@@ -95,7 +100,6 @@ if ($("facts")) {
   $("facts").innerHTML = [
     ["Structures deposited", S.length],
     ["Cryo-EM / X-ray", `${nEM} / ${S.length - nEM}`],
-    [`Best resolution (${best.id})`, `${best.res.toFixed(2)} Å`],
     ["Publications", PUBS.length],
     ["First or co-first author", firstN]
   ].map(([l, v]) => `<div><span>${l}</span><b class="nowrap">${v}</b></div>`).join("");
@@ -205,7 +209,7 @@ if (resHost) {
 if ($("projects")) {
   const meta = s => {
     if (s.status === "unreleased")
-      return `<span class="nowrap">X-ray</span> · <span class="nowrap">${s.res.toFixed(2)} Å</span> · <span class="badge hold">on hold</span>`;
+      return `<span class="nowrap">${s.kind === "map" ? "Cryo-EM map" : s.method}</span> · <span class="nowrap">${s.res.toFixed(2)} Å</span> · <span class="badge hold">on hold</span>`;
     if (s.kind === "map")
       return `<span class="nowrap">Cryo-EM map</span> · <span class="nowrap">${s.res.toFixed(2)} Å</span> · <span class="nowrap">${fmtDate(s.released)}</span>`;
     return `<span class="nowrap">${s.method}</span> · <span class="nowrap">${s.res.toFixed(2)} Å</span> · <span class="nowrap">${fmtDate(s.released)}</span>`;
@@ -216,8 +220,8 @@ if ($("projects")) {
       <span class="m">${meta(s)}</span></a>`).join("");
   // on-hold entries as a table instead of placeholder cards
   const holdTable = list => `<div class="holdtab"><table>
-      <thead><tr><th>PDB</th><th>Construct</th><th>Method</th><th>Resolution</th><th>Status</th></tr></thead>
-      <tbody>${list.map(s => `<tr><td class="mono">${esc(s.id)}</td><td>${esc(s.title)}</td><td>X-ray</td><td class="mono">${s.res.toFixed(2)} Å</td><td><span class="badge hold">on hold</span></td></tr>`).join("")}</tbody>
+      <thead><tr><th>Entry</th><th>Construct</th><th>Method</th><th>Resolution</th><th>Status</th></tr></thead>
+      <tbody>${list.map(s => `<tr><td class="mono">${esc(s.id)}</td><td>${esc(s.title)}</td><td class="meth">${s.kind === "map" ? "Cryo-EM map" : s.method}</td><td class="mono">${s.res.toFixed(2)} Å</td><td><span class="badge hold">on hold</span></td></tr>`).join("")}</tbody>
     </table></div>`;
   function drawProjects(m) {
     $("projects").innerHTML = ORDER.map(k => {
