@@ -264,11 +264,12 @@ if ($("pubFirst") || $("pubCo")) {
         <div class="row"><a href="https://doi.org/${esc(p.doi)}">doi:${esc(p.doi)}</a>${n ? `<a class="chip" href="structures.html#p-${p.key}">${n} structure${n > 1 ? "s" : ""} →</a>` : ""}</div>
       </div></article>`;
   };
-  const byYearDesc = (a, b) => b.year - a.year;              // newest first
+  // newest first, by the publication date each entry carries; year is only a fallback
+  const byDateDesc = (a, b) => String(b.date || b.year).localeCompare(String(a.date || a.year)) || b.year - a.year;
   if ($("pubFirst"))
-    $("pubFirst").innerHTML = PUBS.filter(p => p.group === "first").slice().sort(byYearDesc).map(pubHTML).join("");
+    $("pubFirst").innerHTML = PUBS.filter(p => p.group === "first").slice().sort(byDateDesc).map(pubHTML).join("");
   if ($("pubCo"))
-    $("pubCo").innerHTML = PUBS.filter(p => p.group === "co").slice().sort(byYearDesc).map(pubHTML).join("");
+    $("pubCo").innerHTML = PUBS.filter(p => p.group === "co").slice().sort(byDateDesc).map(pubHTML).join("");
 }
 
 /* ---------------- cv (cv) ---------------- */

@@ -24,10 +24,10 @@ const PUBS = [
     authors: "**Feng Z**#, Teo QW#, Ibrahim BA, Liu W, Zhang D, Lv H, Mao KJ, Tong M, Shao EK, Gregory DA, Wilson IA, Johnson MC, Yuan M, Wu NC.",
     title: "A highly divergent cryptic SARS-CoV-2 lineage exhibits strong receptor binding and altered antigenicity",
     journal: "Nat Commun", cite: "2026", doi: "10.1038/s41467-026-79917-4", date: "2026-12-07" },
-  { key: "hku1", group: "first", year: 2025,
-    authors: "**Feng Z**#, Kose N#, Moreira FR, Kimpel ALM, Copps J, Suryadevara N, Jackson DJ, Gern JE, Wilson IA, Li S, de Vries RP, Baric RS, Bangaru S#, Crowe JE, Ward AB.",
-    title: "Human coronavirus HKU1 neutralization by glycan receptor mimicry",
-    journal: "Nat Commun", cite: "Accepted. Preprint: bioRxiv 2025", doi: "10.1101/2025.11.05.686863", date: "2025-11-07" },
+  { key: "hku1", group: "first", year: 2026,
+    authors: "**Feng Z**#, Kose N#, Moreira FR, Kimpel ALM, Chapman NS, Catanzaro NJ, Copps J, Suryadevara N, Jackson DJ, Frey ZD, Gern JE, Wilson IA, Li S, de Vries RP, Baric RS, Bangaru S#, Crowe JE, Ward AB.",
+    title: "Antibody-mediated human coronavirus HKU1 neutralization by glycan receptor mimicry",
+    journal: "Nat Commun", cite: "2026", doi: "10.1038/s41467-026-81179-z", date: "2026-12-21" },
   { key: "kp311", group: "first", year: 2025,
     authors: "**Feng Z**, Huang J, Baboo S, Diedrich JK, Bangaru S, Paulson JC, Yates JR, Yuan M, Wilson IA, Ward AB.",
     title: "Structural and functional insights into the evolution of SARS-CoV-2 KP.3.1.1 spike protein",
@@ -123,7 +123,7 @@ const PUB_THUMB = {
    otherwise a typographic nameplate tile is drawn, tinted with the journal's accent. */
 const JOURNAL_COVER = {
   /* nj          */ "10.1038/s41467-026-79917-4":   { f: "covers/journal/natcommun-logo.png",   logo: true },
-  /* hku1        */ "10.1101/2025.11.05.686863":    { f: "covers/journal/natcommun-logo.png",   logo: true },
+  /* hku1        */ "10.1038/s41467-026-81179-z":   { f: "covers/journal/natcommun-logo.png",   logo: true },
   /* kp311       */ "10.1016/j.celrep.2025.115941": { f: "covers/journal/cellrep-44-7.png" },
   /* cr3022      */ "10.1016/j.celrep.2026.117137": { f: "covers/journal/cellrep-45-4.png" },
   /* hb148       */ "10.1002/advs.76522":           { f: "covers/journal/advsci-logo.png",      logo: true },
